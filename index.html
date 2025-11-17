@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun!</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #ffe4e6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #ff1493;
+      margin-bottom: 20px;
+      animation: pop 1s ease-out;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff69b4;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #ff1493;
+    }
+    #surprise {
+      display: none;
+      font-size: 1.5rem;
+      margin-top: 20px;
+      color: #ff4500;
+      animation: bounce 1s ease-in-out;
+    }
+    @keyframes bounce {
+      0% { transform: translateY(-10px); }
+      50% { transform: translateY(5px); }
+      100% { transform: translateY(0); }
+    }
+    .flower {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  .surprise-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    .cake-section {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .cake {
+      font-size: 5rem;
+    }
+    .candle {
+      position: absolute;
+      top: 20px;
+      font-size: 2rem;
+    }
+    .instruction {
+      color: #ff69b4;
+      font-weight: bold;
+      text-align: center;
+    }
+    .match {
+      font-size: 2.5rem;
+      cursor: grab;
+    }
+  </style>
+  <audio id="music" src="happy_birthday.mp3" autoplay loop></audio> <!-- Ganti 'happy_birthday.mp3' dengan file musik Selamat Ulang Tahun kamu -->
+  <style>
+    .flower {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Selamat Ulang Tahun! 🎉</h1>
+    <p>Semoga harimu penuh kebahagiaan dan kejutan indah!</p>
+    <button onclick="showSurprise()">Klik untuk kejutan 🎁</button>
+    <div id="surprise" class="surprise-container">
+      <div class="cake-section">
+        <div id="cake" class="cake">🎂</div>
+        <div id="candle" class="candle">🕯️</div>
+      </div>
+      <p class="instruction">Seret korek ke lilin untuk menyalakan! 🔥</p>
+      <div id="match" class="match" draggable="true">🔥</div>
+    </div>
+      <p>Nyalakan lilin dengan korek api!</p>
+      <div id="candle">🕯️</div>
+      <div id="match" draggable="true">🔥</div>
+    </div>
+  </div>
+  <script>
+    function showSurprise() {
+      const surprise = document.getElementById("surprise");
+      surprise.style.display = "block";
+    }
+    const match = document.getElementById("match");
+    const candle = document.getElementById("candle");
+    const surprise = document.getElementById("surprise");
+    const audio = new Audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3");
+    const clap = new Audio("https://www.myinstants.com/media/sounds/applause-1.mp3");
+
+    match.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData("text/plain", "match");
+    });
+
+    candle.addEventListener("dragover", (e) => {
+      e.preventDefault();
+    });
+
+    candle.addEventListener("drop", (e) => {
+      const data = e.dataTransfer.getData("text/plain");
+      if (data === "match") {
+        candle.textContent = "🕯️🔥";
+        audio.play();
+        match.style.display = "none";
+        setTimeout(() => {
+          candle.textContent = "🕯️";
+          audio.pause();
+          clap.play();
+          showLetter();
+        }, 5000);
+      }
+    });
+
+    function showLetter() {
+      const letter = document.createElement("div");
+      letter.textContent = "📜 Klik untuk lihat pesan";
+      letter.style.cursor = "pointer";
+      letter.style.marginTop = "20px";
+      surprise.appendChild(letter);
+      letter.onclick = () => {
+        alert("Selamat ulang tahun! semoga di lancarkan urusanya ya cesye eh nama kamu siapa sih wkwkw gak tau abanag nak, semgatttttttttttt jangan nyerah tenang aja kok kamu gak sendirian aku siap menyemangati mu, semoga hidup mu kedepan nya makin suksessssss");
+      };
+    }
+  </script>
+  <script>
+    function showSurprise() {
+      const surprise = document.getElementById("surprise");
+      surprise.style.display = "block";
+    }
+    function createFlower() {
+      const flower = document.createElement("div");
+      flower.innerHTML = "🌸";
+      flower.classList.add("flower");
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = Math.random() * 3 + 3 + "s";
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 6000);
+    }
+    setInterval(createFlower, 500);
+  </script>
+</body>
+</html>
